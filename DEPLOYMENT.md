@@ -29,7 +29,7 @@ Render's **Free Web Service** natively supports Node.js and persistent WebSocket
    - If you chose **Blueprint**, Render automatically reads `render.yaml` — just click **Apply**.
    - If you chose **Web Service**, enter:
      - **Runtime:** `Node`
-     - **Build Command:** `npm install && npm run build`
+     - **Build Command:** `npm install --include=dev && npm run build`
      - **Start Command:** `npm start`
      - **Instance Type:** `Free`
      - **Health Check Path:** `/api/health`
