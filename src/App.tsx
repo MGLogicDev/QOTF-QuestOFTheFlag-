@@ -151,8 +151,33 @@ export const App: React.FC = () => {
   const advanceTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const activeTheme = THEMES[themeIndex];
-  const team1Name = p1.name.trim() || 'Team 1';
-  const team2Name = p2.name.trim() || 'Team 2';
+
+  const team1PlayersCount = useMemo(
+    () => roomPlayers.filter((pl) => pl.team === 1).length,
+    [roomPlayers],
+  );
+  const team2PlayersCount = useMemo(
+    () => roomPlayers.filter((pl) => pl.team === 2).length,
+    [roomPlayers],
+  );
+  const isTeamMode =
+    Boolean(hostedPin) && (team1PlayersCount > 1 || team2PlayersCount > 1);
+
+  const team1Name = useMemo(() => {
+    const custom = p1.name.trim();
+    if (isTeamMode) {
+      return !custom || custom === 'Player 1' ? 'Team 1' : custom;
+    }
+    return custom || 'Player 1';
+  }, [isTeamMode, p1.name]);
+
+  const team2Name = useMemo(() => {
+    const custom = p2.name.trim();
+    if (isTeamMode) {
+      return !custom || custom === 'Player 2' ? 'Team 2' : custom;
+    }
+    return custom || 'Player 2';
+  }, [isTeamMode, p2.name]);
 
   const clearAdvanceTimeout = useCallback(() => {
     if (advanceTimeoutRef.current !== null) {
@@ -1088,8 +1113,8 @@ export const App: React.FC = () => {
                         ? 'team2'
                         : 'tie'
                   }
-                  p1={p1}
-                  p2={p2}
+                  p1={{ ...p1, name: team1Name }}
+                  p2={{ ...p2, name: team2Name }}
                   team1Pullers={
                     hostedPin
                       ? roomPlayers
